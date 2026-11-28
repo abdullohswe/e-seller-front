@@ -14,6 +14,12 @@ npm install
 npm run dev        # http://localhost:5173, /api calls go to http://localhost:8080
 ```
 
+### Open it inside Telegram (dev)
+
+1. Run the backend with your real `BOT_TOKEN` (see backend README).
+2. `npm run dev`, then in another terminal: `cloudflared tunnel --url http://localhost:5173`. Copy the `https://….trycloudflare.com` URL.
+3. Restart the backend with `WEBAPP_URL=<that URL>`. Open your bot in Telegram, send `/start`, tap **Ilovani ochish**.
+
 Telegram only opens mini apps over **HTTPS**. To open it inside Telegram while developing, use a tunnel
 (for example `cloudflared tunnel --url http://localhost:5173`) and set that URL as `WEBAPP_URL` in the backend.
 In a normal browser the app still works, but there is no Telegram user.
@@ -38,7 +44,8 @@ or set `VITE_API_URL` at build time to call the backend on another domain.
 ```
 src/
   lib/telegram.ts   Telegram WebApp wrapper (initData, language, theme)
-  lib/api.ts        Backend calls, sends initData in X-Telegram-Init-Data
+  lib/api.ts        Backend calls (sends initData in X-Telegram-Init-Data), types
+  lib/errors.ts     Backend error codes → messages for the seller
   i18n/             Uzbek and Russian texts
   pages/            Stock, Inbox, Settings tabs
 ```
@@ -46,4 +53,10 @@ src/
 ## Done so far (step 1)
 
 App shell with Telegram theme colors, bottom tabs, Uzbek and Russian texts, and a server check on the Settings tab.
-Next: step 2, Telegram login and connecting a shop with an Uzum API token.
+## Done in step 2
+
+- On open, loads `/api/me` (Telegram login is checked by the backend)
+- Settings: connect a shop with an Uzum API token, list shops, remove with confirm
+- Clear messages for wrong token, no shops, Uzum down, expired login
+
+Next: step 3, stock list.
