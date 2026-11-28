@@ -14,6 +14,12 @@ npm install
 npm run dev        # http://localhost:5173, /api calls go to http://localhost:8080
 ```
 
+### Open it inside Telegram (dev)
+
+1. Run the backend with your real `BOT_TOKEN` (see backend README).
+2. `npm run dev`, then in another terminal: `cloudflared tunnel --url http://localhost:5173`. Copy the `https://….trycloudflare.com` URL.
+3. Restart the backend with `WEBAPP_URL=<that URL>`. Open your bot in Telegram, send `/start`, tap **Ilovani ochish**.
+
 Telegram only opens mini apps over **HTTPS**. To open it inside Telegram while developing, use a tunnel
 (for example `cloudflared tunnel --url http://localhost:5173`) and set that URL as `WEBAPP_URL` in the backend.
 In a normal browser the app still works, but there is no Telegram user.
