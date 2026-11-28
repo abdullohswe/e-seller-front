@@ -1,0 +1,49 @@
+# e-seller mini app
+
+Telegram mini app for Uzum sellers: stock list, reviews and questions inbox, settings.
+Backend and bot: [e-seller-backend](https://github.com/abdullohswe/e-seller-backend).
+
+**Stack:** React 19, TypeScript, Vite, official Telegram WebApp script (`telegram-web-app.js`).
+
+## Run locally
+
+Needs Node 22. Start the backend first (it runs on `:8080`).
+
+```bash
+npm install
+npm run dev        # http://localhost:5173, /api calls go to http://localhost:8080
+```
+
+Telegram only opens mini apps over **HTTPS**. To open it inside Telegram while developing, use a tunnel
+(for example `cloudflared tunnel --url http://localhost:5173`) and set that URL as `WEBAPP_URL` in the backend.
+In a normal browser the app still works, but there is no Telegram user.
+
+## Build and test
+
+```bash
+npm test
+npm run build      # output in dist/
+```
+
+GitHub Actions runs both on every push and pull request.
+
+## Deploy
+
+`Dockerfile` builds the app and serves it with nginx. `nginx.conf` forwards `/api/` to `http://backend:8080`
+(the backend service name in Docker Compose). Change it if the backend runs somewhere else,
+or set `VITE_API_URL` at build time to call the backend on another domain.
+
+## Structure
+
+```
+src/
+  lib/telegram.ts   Telegram WebApp wrapper (initData, language, theme)
+  lib/api.ts        Backend calls, sends initData in X-Telegram-Init-Data
+  i18n/             Uzbek and Russian texts
+  pages/            Stock, Inbox, Settings tabs
+```
+
+## Done so far (step 1)
+
+App shell with Telegram theme colors, bottom tabs, Uzbek and Russian texts, and a server check on the Settings tab.
+Next: step 2, Telegram login and connecting a shop with an Uzum API token.
