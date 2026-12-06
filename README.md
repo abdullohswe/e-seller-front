@@ -14,6 +14,13 @@ npm install
 npm run dev        # http://localhost:5173, /api calls go to http://localhost:8080
 ```
 
+### Test without Uzum and Telegram
+
+Run the backend with the `dev` profile (`./gradlew bootRun --args='--spring.profiles.active=dev'`).
+It has a fake Uzum server and logs you in as a test user when there is no Telegram `initData`.
+Then `npm run dev` and open http://localhost:5173 in a normal browser.
+In Settings connect a shop with token `test-token`. All test tokens: see the backend README, "Test without Uzum".
+
 ### Open it inside Telegram (dev)
 
 1. Run the backend with your real `BOT_TOKEN` (see backend README).
